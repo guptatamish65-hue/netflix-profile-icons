@@ -1,0 +1,60 @@
+[data-page="item"] [data-ui="item-backdrop-image"] {
+    filter: brightness(0.68) !important;
+}
+
+[data-page="item"] [data-ui="score"],
+[data-page="item"] [data-ui="score"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.7) !important;
+    opacity: 1 !important;
+}
+
+[data-page="item"] [data-ui="item-poster"] {
+    display: none !important;
+}
+
+[data-page="item"] [data-ui="media-row"][data-row="cast"] {
+    position: relative !important;
+    top: 220px !important;
+    margin-bottom: 220px !important;
+}
+
+[data-page="item"] [data-ui="item-header"] {
+    position: relative !important;
+    top: 70px !important;
+    min-height: 55vh !important;
+    box-sizing: border-box !important;
+}
+
+/* REDUCE CAST SPACING */
+[data-page="item"] [data-ui="media-row"][data-row="cast"] {
+    top: 110px !important;
+    margin-bottom: 110px !important;
+}
+
+/* MOVE SEASON SELECTOR AND EPISODE LIST DOWN */
+[data-page="item"] [data-ui="season-pills"],
+[data-page="item"] [data-ui="episode-list"] {
+    position: relative !important;
+    top: 100px !important;
+}
+
+/* =====================================================================
+   TEST: shift the SEASONS row and the EPISODES row further down
+   (official guide selectors). Cast and all other data untouched.
+   Bump the `top` value if the play button still overlaps.
+   ===================================================================== */
+[data-page="item"] [data-ui="season-pills"],
+[data-page="item"] [data-ui="season-summary"],
+[data-page="item"] [data-ui="season-overview"] {
+    position: relative !important;
+    top: 60px !important;   /* seasons row (pills + year/episode-count line) */
+}
+
+[data-page="item"] [data-ui="episode-list"] {
+    position: relative !important;
+    top: 120px !important;  /* episodes row, pushed further than the seasons row */
+}
+/* ======================= END TEST ======================= */
