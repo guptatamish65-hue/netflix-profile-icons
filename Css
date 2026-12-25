@@ -62,3 +62,23 @@
     margin-top: 140px !important;
 }
 /* ======================= END TEST ======================= */
+
+/* =====================================================================
+   TEST v3: halve the space between the EPISODES section and the CAST
+   row on SERIES pages only.
+   Facts:
+   - item-body is `space-y-12`, which gives every child a 48px top margin
+     (except the first). The cast row also carries `top: 110px` (relative),
+     which pushes it down visually without growing it. Combined gap
+     episodes -> cast = 48px + 110px = 158px.
+   - Movies have the cast row directly after the Play button where that
+     158px is wanted and is left untouched by this rule.
+   - Series pages get margin-top 24px + top 55px = 79px (half).
+   Cast's bottom margin (margin-bottom: 110px) and its top for movies
+   are not changed.
+   ===================================================================== */
+[data-page="item"] [data-ui="item-page"][data-type="Series"] [data-ui="media-row"][data-row="cast"] {
+    margin-top: 24px !important;
+    top: 55px !important;
+}
+/* ======================= END TEST ======================= */
