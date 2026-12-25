@@ -42,19 +42,23 @@
 }
 
 /* =====================================================================
-   TEST: shift the SEASONS row and the EPISODES row further down
-   (official guide selectors). Cast and all other data untouched.
-   Bump the `top` value if the play button still overlaps.
+   TEST v2: shift the seasons row AND the episodes row down below the
+   Play button.
+   - One rule on the whole "episodes" section (official data-ui/data-name
+     selectors) moves the seasons row and the episodes row together,
+     plus the season overview/summary lines that live inside it.
+   - Why not `top: NNpx` on the rows: `top` moves a row in place but its
+     height stays, so the episodes row would spill onto the cast section.
+     A margin-top on the section grows it instead, so cast/details/similar
+     are pushed down as a whole and their own styling stays untouched.
+   - Note: on the wide/TV layout with per-season poster art, these rows are
+     media-row sections (data-row="seasons" / data-row="episodes:<id>"),
+     NOT season-pills / episode-list â€” so those selectors match nothing.
+     The section selector covers both layouts (list, and row with or
+     without season posters).
+   Bump the value if the Play button still overlaps; lower it to tighten.
    ===================================================================== */
-[data-page="item"] [data-ui="season-pills"],
-[data-page="item"] [data-ui="season-summary"],
-[data-page="item"] [data-ui="season-overview"] {
-    position: relative !important;
-    top: 60px !important;   /* seasons row (pills + year/episode-count line) */
-}
-
-[data-page="item"] [data-ui="episode-list"] {
-    position: relative !important;
-    top: 120px !important;  /* episodes row, pushed further than the seasons row */
+[data-page="item"] [data-ui="section"][data-name="episodes"] {
+    margin-top: 140px !important;
 }
 /* ======================= END TEST ======================= */
