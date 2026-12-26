@@ -1,0 +1,256 @@
+[data-page="item"] [data-ui="item-backdrop-image"] {
+    filter: brightness(0.68) !important;
+}
+
+[data-page="item"] [data-ui="score"],
+[data-page="item"] [data-ui="score"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.7) !important;
+    opacity: 1 !important;
+}
+
+[data-page="item"] [data-ui="item-poster"] {
+    display: none !important;
+}
+
+[data-page="item"] [data-ui="media-row"][data-row="cast"] {
+    position: relative !important;
+    top: 220px !important;
+    margin-bottom: 220px !important;
+}
+
+[data-page="item"] [data-ui="item-header"] {
+    position: relative !important;
+    top: 70px !important;
+    min-height: 55vh !important;
+    box-sizing: border-box !important;
+}
+
+/* REDUCE CAST SPACING */
+[data-page="item"] [data-ui="media-row"][data-row="cast"] {
+    top: 110px !important;
+    margin-bottom: 110px !important;
+}
+
+/* MOVE SEASON SELECTOR AND EPISODE LIST DOWN */
+[data-page="item"] [data-ui="season-pills"],
+[data-page="item"] [data-ui="episode-list"] {
+    position: relative !important;
+    top: 100px !important;
+}
+
+/* =====================================================================
+   TEST v2: shift the seasons row AND the episodes row down below the
+   Play button.
+   - One rule on the whole "episodes" section (official data-ui/data-name
+     selectors) moves the seasons row and the episodes row together,
+     plus the season overview/summary lines that live inside it.
+   - Why not `top: NNpx` on the rows: `top` moves a row in place but its
+     height stays, so the episodes row would spill onto the cast section.
+     A margin-top on the section grows it instead, so cast/details/similar
+     are pushed down as a whole and their own styling stays untouched.
+   - Note: on the wide/TV layout with per-season poster art, these rows are
+     media-row sections (data-row="seasons" / data-row="episodes:<id>"),
+     NOT season-pills / episode-list Ã¢â‚¬â€ so those selectors match nothing.
+     The section selector covers both layouts (list, and row with or
+     without season posters).
+   Bump the value if the Play button still overlaps; lower it to tighten.
+   ===================================================================== */
+[data-page="item"] [data-ui="section"][data-name="episodes"] {
+    margin-top: 140px !important;
+}
+/* ======================= END TEST ======================= */
+
+/* =====================================================================
+   TEST v3: halve the space between the EPISODES section and the CAST
+   row on SERIES pages only.
+   Facts:
+   - item-body is `space-y-12`, which gives every child a 48px top margin
+     (except the first). The cast row also carries `top: 110px` (relative),
+     which pushes it down visually without growing it. Combined gap
+     episodes -> cast = 48px + 110px = 158px.
+   - Movies have the cast row directly after the Play button where that
+     158px is wanted and is left untouched by this rule.
+   - Series pages get margin-top 24px + top 55px = 79px (half).
+   Cast's bottom margin (margin-bottom: 110px) and its top for movies
+   are not changed.
+   ===================================================================== */
+[data-page="item"] [data-ui="item-page"][data-type="Series"] [data-ui="media-row"][data-row="cast"] {
+    margin-top: 24px !important;
+    top: 55px !important;
+}
+/* ======================= END TEST ======================= */
+
+/* =====================================================================
+   TEST v4: ratings at the extreme right edge of the header.
+   Goals:
+   - The description/title/meta stay restricted to the left side Ã¢â‚¬â€
+     the heading is capped the way it was, but the COLUMN that
+     holds it is full width, so the badges can reach the right edge.
+   - Badges float at the right edge, same line as the buttons,
+     slightly raised, bigger.
+   - The "Watch together"/party button is hidden (you authorized it).
+     Undo: delete or comment out the display:none rule.
+   ===================================================================== */
+[data-page="item"] [data-ui="item-header"] > div {
+    position: relative !important;
+    max-width: none !important;
+    width: 100% !important;
+    flex: 1 1 auto !important;
+}
+
+/* keep the description (and everything in the heading) left-restricted */
+[data-page="item"] [data-ui="item-header"] > div > [data-ui="item-heading"] {
+    max-width: 48rem !important;
+    width: 100% !important;
+}
+
+[data-page="item"] [data-ui="item-action"][data-name="party"] {
+    display: none !important;
+}
+
+[data-page="item"] [data-ui="item-meta"] [data-name="score"] {
+    position: absolute !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    font-size: 0.8rem !important;
+    display: flex !important;
+    align-items: center !important;
+    /* Same band as the buttons row: badges center exactly on the star. */
+    height: 2.5rem !important;
+    z-index: 2 !important;
+}
+
+[data-page="item"] [data-ui="item-meta"] [data-name="score"] > span {
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap-x: 0.35rem !important;
+}
+
+/* the "Ã¢â‚¬Â¢" that preceded the score wrapper (the one before "Ended" is kept) */
+[data-page="item"] [data-ui="item-meta"] > [data-ui="meta-separator"]:has(+ [data-name="score"]) {
+    display: none !important;
+}
+/* ======================= END TEST ======================= */
+
+/* =====================================================================
+   TEST v5: make the per-episode IMDb rating prominent.
+   The episode meta line (under each episode's title) already renders
+   "Ã¢Ëœâ€¦ <rating>" when the server knows the episode's own rating
+   (source meta: videos[].rating Ã¢â‚¬â€ the addon-protocol docs call it
+   "The episode's rating", and AIOStreams shows it as the episode's
+   CommunityRating). This does not invent ratings that are missing Ã¢â‚¬â€
+   it only makes the ones that are present easier to read.
+   ===================================================================== */
+[data-page="item"] [data-ui="episode-meta"] [data-name="rating"] {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+[data-page="item"] [data-ui="episode-meta"] [data-name="rating"] svg {
+    font-size: 1.1em !important;
+}
+/* ======================= END TEST ======================= */
+
+/* =====================================================================
+   TEST v6: auto background trailer fills the screen, no bars.
+   Background-mode <video data-ui="trailer-preview-video"> carries an
+   inline clip-path and mask-image computed for a 16:9 frame around the
+   spot. Once any earlier rule moves the element, that stale clip cuts
+   the video and leaves black bars. Clear the clip/mask so the trailer
+   fills the full screen Ã¢â‚¬â€ even where it has to be cropped. Scope:
+   background modes only Ã¢â‚¬â€ the full mode (Up) and the card preview
+   (over) are deliberately left out. The separate /trailer/ page is a
+   different element (<video data-ui="video">) and stays untouched.
+   ===================================================================== */
+[data-ui="trailer-preview-video"]:not(.bg-black):not([class~="z-[31]"]) {
+    object-fit: cover !important;
+    clip-path: none !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+}
+/* ======================= END TEST ======================= */
+
+
+/* CINEMATIC FINISH â€” appended below your unchanged original CSS.
+   Visual details-page styling only. No layout, spacing, or trailer changes. */
+[data-page="item"] {
+  /* Fixed accent: warm gold #e9c58b, cool blue #9cc9ef, or ivory #f5eee1. */
+  --cinema-accent: #e9c58b;
+  --cinema-ink: #181411;
+  --cinema-backdrop-brightness: .76; /* Your original was .68. */
+}
+
+[data-page="item"] [data-ui="item-backdrop-image"] {
+  filter: brightness(var(--cinema-backdrop-brightness)) saturate(1.07) !important;
+}
+
+[data-page="item"] [data-ui="item-heading"] {
+  text-shadow: 0 2px 4px #000a, 0 5px 22px #000b;
+}
+
+[data-page="item"] [data-ui="item-header"] [data-ui="item-action"]:is([data-name="resume"], [data-name="continue"]),
+[data-page="item"] [data-ui="item-header"] [data-ui="item-action"]:is([data-name="resume"], [data-name="continue"]) > :is(button, a) {
+  color: var(--cinema-ink) !important;
+  background: var(--cinema-accent) !important;
+  box-shadow: inset 0 0 0 1px #ffffff38, 0 5px 18px #0006;
+  text-shadow: none !important;
+}
+
+[data-page="item"] [data-ui="item-header"] [data-ui="item-action"]:is([data-name="resume"], [data-name="continue"]) :is(span, svg) {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+
+[data-page="item"] [data-ui="item-header"] [data-ui="item-action"]:not(:is([data-name="play"], [data-name="resume"], [data-name="continue"])):is(:focus-visible, [data-focused="true"]),
+[data-page="item"] [data-ui="item-header"] [data-ui="item-action"] :is(button, a):focus-visible,
+[data-page="item"] [data-ui="season-pills"] :is(button, a):is(:focus-visible, [data-focused="true"]) {
+  outline: 2px solid var(--cinema-accent) !important;
+  outline-offset: 3px !important;
+}
+
+[data-page="item"] [data-ui="episode-meta"] [data-name="rating"] svg {
+  color: var(--cinema-accent) !important;
+}
+
+@media (forced-colors: active) {
+  [data-page="item"] {
+    --cinema-accent: Highlight;
+    --cinema-ink: HighlightText;
+  }
+}
+
+
+/* DETAILS ONLY: reserve the ratings strip to the right of the synopsis.
+   Sized for the full row of ratings on the TV layout. The app still owns
+   the line limit and the More button; their styles and behavior are unchanged. */
+@media (min-width: 56rem) {
+  [data-page="item"] [data-ui="item-header"] > div:has([data-ui="item-meta"] [data-name="score"]) > [data-ui="item-heading"] > [data-ui="overview"] {
+    max-inline-size: 87% !important;
+  }
+
+  @supports (container-type: inline-size) and (width: 1cqi) {
+    [data-page="item"] [data-ui="item-header"] > div:has([data-ui="item-meta"] [data-name="score"]) {
+      container-type: inline-size;
+      --cinema-rating-clearance: 34rem;
+    }
+
+    [data-page="item"] [data-ui="item-header"] > div:has([data-ui="item-meta"] [data-name="score"]) > [data-ui="item-heading"] > [data-ui="overview"] {
+      max-inline-size: min(100%, max(0px, calc(100cqi - var(--cinema-rating-clearance)))) !important;
+    }
+  }
+}
+
+
+/* Word-style justification: align both edges, leave the last line natural.
+   Only the inline description; the expanded More view keeps its own style. */
+[data-page="item"] [data-ui="item-heading"] > [data-ui="overview"] > p {
+  text-align: justify !important;
+  text-align-last: start !important;
+}
