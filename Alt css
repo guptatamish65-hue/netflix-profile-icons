@@ -195,15 +195,15 @@
   text-shadow: 0 2px 4px #000a, 0 5px 22px #000b;
 }
 
-[data-page="item"] [data-ui="item-header"] [data-ui="item-action"]:is([data-name="play"], [data-name="resume"], [data-name="continue"]),
-[data-page="item"] [data-ui="item-header"] [data-ui="item-action"]:is([data-name="play"], [data-name="resume"], [data-name="continue"]) > :is(button, a) {
+[data-page="item"] [data-ui="item-header"] [data-ui="item-action"]:is([data-name="resume"], [data-name="continue"]),
+[data-page="item"] [data-ui="item-header"] [data-ui="item-action"]:is([data-name="resume"], [data-name="continue"]) > :is(button, a) {
   color: var(--cinema-ink) !important;
   background: var(--cinema-accent) !important;
   box-shadow: inset 0 0 0 1px #ffffff38, 0 5px 18px #0006;
   text-shadow: none !important;
 }
 
-[data-page="item"] [data-ui="item-header"] [data-ui="item-action"]:is([data-name="play"], [data-name="resume"], [data-name="continue"]) :is(span, svg) {
+[data-page="item"] [data-ui="item-header"] [data-ui="item-action"]:is([data-name="resume"], [data-name="continue"]) :is(span, svg) {
   color: inherit !important;
   text-shadow: none !important;
 }
