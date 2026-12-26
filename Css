@@ -84,19 +84,25 @@
 /* ======================= END TEST ======================= */
 
 /* =====================================================================
-   TEST v4: ratings row at the extreme right of the actions line.
-   Goal: one line â€” the buttons (Resume / Trailers / check / heart /
-   stare / ...) stay on a single line, the star is fully visible, and
-   the badges float in the empty space at the right edge, next to it.
-   - No padding on the buttons row: the buttons keep their one-line
-     layout exactly as before.
-   - The badges are floated at right: 0 / bottom: slightly above the
-     button line, small enough to fit the gap after the star.
-   - The meta line reflows to 2011 â€¢ TV-MA â€¢ Ended (series) /
-     2011 â€¢ TV-MA â€¢ 2h (movie) â€” no extra rules needed.
+   TEST v4: ratings at the extreme right edge of the header.
+   - The inner column is made full width (no max-w-3xl cap), so the
+     floated badges sit at the true right edge of the screen â€” the
+     empty space right of the star button.
+   - The "Watch together"/party button is hidden (you authorized it).
+     One line to undo it: remove or comment out the display:none rule.
+   - The button row itself is untouched: one line, left aligned.
+   - Badges float right: 0 / slightly above the button baseline,
+     small enough to share the line with the buttons.
    ===================================================================== */
 [data-page="item"] [data-ui="item-header"] > div {
     position: relative !important;
+    max-width: none !important;
+    width: 100% !important;
+    flex: 1 1 auto !important;
+}
+
+[data-page="item"] [data-ui="item-action"][data-name="party"] {
+    display: none !important;
 }
 
 [data-page="item"] [data-ui="item-meta"] [data-name="score"] {
@@ -105,7 +111,8 @@
     bottom: 0.3rem !important;
     left: auto !important;
     width: max-content !important;
-    font-size: 0.55rem !important;
+    max-width: 100% !important;
+    font-size: 0.62rem !important;
     z-index: 2 !important;
 }
 
@@ -114,7 +121,7 @@
     flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: flex-end !important;
-    gap-x: 0.22rem !important;
+    gap-x: 0.28rem !important;
 }
 
 /* the "â€¢" that preceded the score wrapper (the one before "Ended" is kept) */
