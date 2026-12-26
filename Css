@@ -1,4 +1,4 @@
- [data-page="item"] [data-ui="item-backdrop-image"] {
+[data-page="item"] [data-ui="item-backdrop-image"] {
     filter: brightness(0.68) !important;
 }
 
@@ -159,20 +159,20 @@
 /* ======================= END TEST ======================= */
 
 /* =====================================================================
-   TEST v6: title-page trailer always fills the screen, no black bars.
-   On the title page the trailer renders as
-   <video data-ui="trailer-preview-video"> in both the background mode
-   (object-cover) and the "full window" mode (OBJECT_FIT[fit] â€” default
-   Fit = object-contain, which is where the black bars come from).
-   This forces it to always cover the viewport, so both modes fill the
-   full screen with no bars. The separate /trailer/ page is a different
-   element (<video data-ui="video">) and keeps its normal fit.
+   TEST v6: auto background trailer fills the screen, no bars.
+   Background-mode <video data-ui="trailer-preview-video"> carries an
+   inline clip-path and mask-image computed for a 16:9 frame around the
+   spot. Once any earlier rule moves the element, that stale clip cuts
+   the video and leaves black bars. Clear the clip/mask so the trailer
+   fills the full screen â€” even where it has to be cropped. Scope:
+   background modes only â€” the full mode (Up) and the card preview
+   (over) are deliberately left out. The separate /trailer/ page is a
+   different element (<video data-ui="video">) and stays untouched.
    ===================================================================== */
-[data-ui="trailer-preview-video"] {
+[data-ui="trailer-preview-video"]:not(.bg-black):not([class~="z-[31]"]) {
     object-fit: cover !important;
-    width: 100% !important;
-    height: 100% !important;
+    clip-path: none !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
 }
 /* ======================= END TEST ======================= */
-
-    
