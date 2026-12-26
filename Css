@@ -84,34 +84,31 @@
 /* ======================= END TEST ======================= */
 
 /* =====================================================================
-   TEST v4: move the ratings row (IMDB, Rotten Tomatoes, Metacritic,
-   Letterboxd, TMDB, ...) out of the meta line and into the bottom
-   right of the header, next to the star button in the actions row.
-   One row, smaller, on a one-line basis.
-
-   What it does:
-   - Makes the inner column a positioning context and floats the
-     meta row's score wrapper to right: 0 / bottom: 0 of it, sitting
-     on the same line as the action buttons (the star is the last one).
-   - Keeps the score row to one line, right-aligned, at a smaller size.
-   - Hides the "â€¢" separator that sat right before the score wrapper,
-     so the meta line reads "2011 â€¢ TV-MA â€¢ Ended" (series) or
-     "2011 â€¢ TV-MA â€¢ 2h" (movie) â€” "Ended" reflows next to the age
-     rating on its own.
-   - Movies get the same treatment (their runtime stays in the meta
-     line; only the ratings move).
+   TEST v4: ratings row at the extreme right of the header, next to
+   the star button. The button line must show fully â€” no star/heart/
+   watched buttons hiding behind the badges.
+   - The actions row gets padding-right so the buttons stop short of
+     the badge zone; the badges float in that cushion at the very edge.
+   - The badges are smaller and slightly raised so they sit just
+     above the button baseline, clear of the buttons.
+   - The meta line reflows: 2011 â€¢ TV-MA â€¢ Ended (series) or
+     2011 â€¢ TV-MA â€¢ 2h (movie).
    ===================================================================== */
 [data-page="item"] [data-ui="item-header"] > div {
     position: relative !important;
 }
 
+[data-page="item"] [data-ui="item-actions"] {
+    padding-right: 340px !important;
+}
+
 [data-page="item"] [data-ui="item-meta"] [data-name="score"] {
     position: absolute !important;
     right: 0 !important;
-    bottom: 0 !important;
+    bottom: 0.35rem !important;
     left: auto !important;
     width: max-content !important;
-    font-size: 0.72rem !important;
+    font-size: 0.62rem !important;
     z-index: 2 !important;
 }
 
@@ -120,11 +117,29 @@
     flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: flex-end !important;
-    gap-x: 0.4rem !important;
+    gap-x: 0.28rem !important;
 }
 
 /* the "â€¢" that preceded the score wrapper (the one before "Ended" is kept) */
 [data-page="item"] [data-ui="item-meta"] > [data-ui="meta-separator"]:has(+ [data-name="score"]) {
     display: none !important;
+}
+/* ======================= END TEST ======================= */
+
+/* =====================================================================
+   TEST v5: make the per-episode IMDb rating prominent.
+   The episode meta line (under each episode's title) already renders
+   "â˜… <rating>" when the server knows the episode's own rating
+   (source meta: videos[].rating â€” the addon-protocol docs call it
+   "The episode's rating", and AIOStreams shows it as the episode's
+   CommunityRating). This does not invent ratings that are missing â€”
+   it only makes the ones that are present easier to read.
+   ===================================================================== */
+[data-page="item"] [data-ui="episode-meta"] [data-name="rating"] {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+[data-page="item"] [data-ui="episode-meta"] [data-name="rating"] svg {
+    font-size: 1.1em !important;
 }
 /* ======================= END TEST ======================= */
