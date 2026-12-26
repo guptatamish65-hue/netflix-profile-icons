@@ -1,4 +1,4 @@
-[data-page="item"] [data-ui="item-backdrop-image"] {
+ [data-page="item"] [data-ui="item-backdrop-image"] {
     filter: brightness(0.68) !important;
 }
 
@@ -155,6 +155,23 @@
 }
 [data-page="item"] [data-ui="episode-meta"] [data-name="rating"] svg {
     font-size: 1.1em !important;
+}
+/* ======================= END TEST ======================= */
+
+/* =====================================================================
+   TEST v6: title-page trailer always fills the screen, no black bars.
+   On the title page the trailer renders as
+   <video data-ui="trailer-preview-video"> in both the background mode
+   (object-cover) and the "full window" mode (OBJECT_FIT[fit] â€” default
+   Fit = object-contain, which is where the black bars come from).
+   This forces it to always cover the viewport, so both modes fill the
+   full screen with no bars. The separate /trailer/ page is a different
+   element (<video data-ui="video">) and keeps its normal fit.
+   ===================================================================== */
+[data-ui="trailer-preview-video"] {
+    object-fit: cover !important;
+    width: 100% !important;
+    height: 100% !important;
 }
 /* ======================= END TEST ======================= */
 
