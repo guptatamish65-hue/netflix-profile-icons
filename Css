@@ -84,31 +84,28 @@
 /* ======================= END TEST ======================= */
 
 /* =====================================================================
-   TEST v4: ratings row at the extreme right of the header, next to
-   the star button. The button line must show fully â€” no star/heart/
-   watched buttons hiding behind the badges.
-   - The actions row gets padding-right so the buttons stop short of
-     the badge zone; the badges float in that cushion at the very edge.
-   - The badges are smaller and slightly raised so they sit just
-     above the button baseline, clear of the buttons.
-   - The meta line reflows: 2011 â€¢ TV-MA â€¢ Ended (series) or
-     2011 â€¢ TV-MA â€¢ 2h (movie).
+   TEST v4: ratings row at the extreme right of the actions line.
+   Goal: one line â€” the buttons (Resume / Trailers / check / heart /
+   stare / ...) stay on a single line, the star is fully visible, and
+   the badges float in the empty space at the right edge, next to it.
+   - No padding on the buttons row: the buttons keep their one-line
+     layout exactly as before.
+   - The badges are floated at right: 0 / bottom: slightly above the
+     button line, small enough to fit the gap after the star.
+   - The meta line reflows to 2011 â€¢ TV-MA â€¢ Ended (series) /
+     2011 â€¢ TV-MA â€¢ 2h (movie) â€” no extra rules needed.
    ===================================================================== */
 [data-page="item"] [data-ui="item-header"] > div {
     position: relative !important;
 }
 
-[data-page="item"] [data-ui="item-actions"] {
-    padding-right: 340px !important;
-}
-
 [data-page="item"] [data-ui="item-meta"] [data-name="score"] {
     position: absolute !important;
     right: 0 !important;
-    bottom: 0.35rem !important;
+    bottom: 0.3rem !important;
     left: auto !important;
     width: max-content !important;
-    font-size: 0.62rem !important;
+    font-size: 0.55rem !important;
     z-index: 2 !important;
 }
 
@@ -117,7 +114,7 @@
     flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: flex-end !important;
-    gap-x: 0.28rem !important;
+    gap-x: 0.22rem !important;
 }
 
 /* the "â€¢" that preceded the score wrapper (the one before "Ended" is kept) */
