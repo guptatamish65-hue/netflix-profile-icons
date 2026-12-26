@@ -246,3 +246,11 @@
     }
   }
 }
+
+
+/* Word-style justification: align both edges, leave the last line natural.
+   Only the inline description; the expanded More view keeps its own style. */
+[data-page="item"] [data-ui="item-heading"] > [data-ui="overview"] > p {
+  text-align: justify !important;
+  text-align-last: start !important;
+}
