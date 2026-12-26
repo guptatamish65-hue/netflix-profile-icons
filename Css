@@ -85,20 +85,26 @@
 
 /* =====================================================================
    TEST v4: ratings at the extreme right edge of the header.
-   - The inner column is made full width (no max-w-3xl cap), so the
-     floated badges sit at the true right edge of the screen â€” the
-     empty space right of the star button.
+   Goals:
+   - The description/title/meta stay restricted to the left side â€”
+     the heading is capped the way it was, but the COLUMN that
+     holds it is full width, so the badges can reach the right edge.
+   - Badges float at the right edge, same line as the buttons,
+     slightly raised, bigger.
    - The "Watch together"/party button is hidden (you authorized it).
-     One line to undo it: remove or comment out the display:none rule.
-   - The button row itself is untouched: one line, left aligned.
-   - Badges float right: 0 / slightly above the button baseline,
-     small enough to share the line with the buttons.
+     Undo: delete or comment out the display:none rule.
    ===================================================================== */
 [data-page="item"] [data-ui="item-header"] > div {
     position: relative !important;
     max-width: none !important;
     width: 100% !important;
     flex: 1 1 auto !important;
+}
+
+/* keep the description (and everything in the heading) left-restricted */
+[data-page="item"] [data-ui="item-header"] > div > [data-ui="item-heading"] {
+    max-width: 48rem !important;
+    width: 100% !important;
 }
 
 [data-page="item"] [data-ui="item-action"][data-name="party"] {
@@ -108,11 +114,11 @@
 [data-page="item"] [data-ui="item-meta"] [data-name="score"] {
     position: absolute !important;
     right: 0 !important;
-    bottom: 0.3rem !important;
+    bottom: 0.35rem !important;
     left: auto !important;
     width: max-content !important;
     max-width: 100% !important;
-    font-size: 0.62rem !important;
+    font-size: 0.8rem !important;
     z-index: 2 !important;
 }
 
@@ -121,7 +127,7 @@
     flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: flex-end !important;
-    gap-x: 0.28rem !important;
+    gap-x: 0.35rem !important;
 }
 
 /* the "â€¢" that preceded the score wrapper (the one before "Ended" is kept) */
@@ -147,3 +153,5 @@
     font-size: 1.1em !important;
 }
 /* ======================= END TEST ======================= */
+
+    
