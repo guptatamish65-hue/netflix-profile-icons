@@ -225,3 +225,32 @@
     --cinema-ink: HighlightText;
   }
 }
+
+
+/* DETAILS ONLY: reserve the ratings strip to the right of the synopsis.
+   Sized for the full row of ratings on the TV layout. The app still owns
+   the line limit and the More button; their styles and behavior are unchanged. */
+@media (min-width: 56rem) {
+  [data-page="item"] [data-ui="item-header"] > div:has([data-ui="item-meta"] [data-name="score"]) > [data-ui="item-heading"] > [data-ui="overview"] {
+    max-inline-size: 87% !important;
+  }
+
+  @supports (container-type: inline-size) and (width: 1cqi) {
+    [data-page="item"] [data-ui="item-header"] > div:has([data-ui="item-meta"] [data-name="score"]) {
+      container-type: inline-size;
+      --cinema-rating-clearance: 34rem;
+    }
+
+    [data-page="item"] [data-ui="item-header"] > div:has([data-ui="item-meta"] [data-name="score"]) > [data-ui="item-heading"] > [data-ui="overview"] {
+      max-inline-size: min(100%, max(0px, calc(100cqi - var(--cinema-rating-clearance)))) !important;
+    }
+  }
+}
+
+
+/* Word-style justification: align both edges, leave the last line natural.
+   Only the inline description; the expanded More view keeps its own style. */
+[data-page="item"] [data-ui="item-heading"] > [data-ui="overview"] > p {
+  text-align: justify !important;
+  text-align-last: start !important;
+}
